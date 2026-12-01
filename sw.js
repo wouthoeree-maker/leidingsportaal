@@ -1,6 +1,6 @@
 // Eenvoudige service worker: bewaart de app-schil zodat de app snel opent.
 // De gegevens zelf komen altijd live uit Google Apps Script.
-var CACHE = 'leidingsportaal-v1';
+var CACHE = 'leidingsportaal-v2';
 var SCHIL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
@@ -23,3 +23,4 @@ self.addEventListener('fetch', function (e) {
     return r;
   }).catch(function () { return caches.match(e.request); }));
 });
+
