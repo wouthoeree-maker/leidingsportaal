@@ -26,6 +26,18 @@
   <iframe id="app" title="Leidingsportaal" allow="clipboard-write"
           src="https://script.google.com/macros/s/AKfycbx3GsOa09f1DKQLFc8PnZs6oh_VZaTE5p5k5kV4mps4AS_nP_4nBq_TbDnJWcOHk_lDlg/exec"></iframe>
   <script>
+    // Bewaart de login ook hier (in de app-schil), want de gsm kan het geheugen van de ingesloten Google-pagina wissen.
+    // Enkel de Leidingsportaal-pagina van Google (googleusercontent.com) mag die opvragen of aanpassen.
+    window.addEventListener('message', function (e) {
+      var d = e.data || {}, host = '';
+      try { host = new URL(e.origin).hostname; } catch (x) { return; }
+      if (!/\.googleusercontent\.com$/.test(host) || !d.lp) return;
+      try {
+        if (d.lp === 'vraag') e.source.postMessage({ lp: 'login', v: JSON.parse(localStorage.getItem('lp_login') || 'null') }, e.origin);
+        else if (d.lp === 'login') { if (d.v && d.v.naam && d.v.pin) localStorage.setItem('lp_login', JSON.stringify({ naam: d.v.naam, pin: d.v.pin })); else localStorage.removeItem('lp_login'); }
+      } catch (x) {}
+    });
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
     document.getElementById('app').addEventListener('load', function () {
       var l = document.getElementById('laden'); l.style.opacity = '0'; setTimeout(function () { l.remove(); }, 300);
     });
